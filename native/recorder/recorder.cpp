@@ -1,8 +1,8 @@
-// League Recorder's recorder: a small program built directly on OBS's core library (libobs), with
+// Eclipse Recorder's recorder: a small program built directly on OBS's core library (libobs), with
 // none of OBS's own interface. It records the League game with OBS's Game Capture, the chosen apps'
 // and mics' audio, and a hardware encoder, into a crash-safe (fragmented) MP4.
 //
-// League Recorder's core drives it over a Windows named pipe that rejects remote clients (no
+// Eclipse Recorder's core drives it over a Windows named pipe that rejects remote clients (no
 // network port). Tab-separated lines, newline-terminated, UTF-8:
 //   client -> recorder:  <id>\tsetup\t<json>                   (re)build scene, encoders, output; not while recording
 //                        <id>\tstatus                          -> res\t<id>\tok\t<0|1 recording>\t<0|1 game hooked>\t<0|1 replay buffer>
@@ -24,8 +24,8 @@
 // Besides OBS's sources, setups can use "lr_app_audio" ({ exe }): an app's sound found by program name (below).
 // Audio inputs carry the core's source "id" (for volume and levels) and a "volume" (1 = as it plays).
 //
-// Command line: league-recorder-obs.exe --pipe <name> --config <folder for logs and plugin settings>
-//                 [--install <League Recorder's folder>]
+// Command line: eclipse-recorder-obs.exe --pipe <name> --config <folder for logs and plugin settings>
+//                 [--install <Eclipse Recorder's folder>]
 // It lives in OBS's bin\64bit folder so libobs finds its data and plugins at ../../data and ../../obs-plugins.
 // --install is given by the administrator helper, which runs a checked copy of this folder from a place only
 // administrators can change (src-tauri admin_helper.rs); without it the install folder is three up from this exe.
@@ -1239,8 +1239,8 @@ static SECURITY_ATTRIBUTES *pipe_security()
 //
 // With administrator rights the pipe is open to normal programs (above), so any program running as this user could
 // otherwise drive a recorder that has those rights: start a recording into one of Windows' own folders, say. So
-// then it takes commands only from League Recorder's core in this install (core\league-recorder-core.exe), started
-// by League Recorder's window in this install (League Recorder.exe). That keeps out a program that merely finds the
+// then it takes commands only from Eclipse Recorder's core in this install (core\eclipse-recorder-core.exe), started
+// by Eclipse Recorder's window in this install (Eclipse Recorder.exe). That keeps out a program that merely finds the
 // pipe; one set on getting in could still go further, since the install folder is the user's own (2026-10-27).
 
 /** A process's program and when it started; "" if it can't be read */
@@ -1276,7 +1276,7 @@ static DWORD parent_of(DWORD pid)
 	return parent;
 }
 
-/** Whether the program connected to `pipe` is League Recorder's core, started by its window; `why` says if not */
+/** Whether the program connected to `pipe` is Eclipse Recorder's core, started by its window; `why` says if not */
 static bool trusted_client(HANDLE pipe, std::string &why)
 {
 	ULONG pid = 0;
@@ -1286,14 +1286,14 @@ static bool trusted_client(HANDLE pipe, std::string &why)
 	}
 	ULONGLONG started = 0, parent_started = 0;
 	std::wstring image = image_of(pid, &started);
-	if (_wcsicmp(image.c_str(), (install_dir + L"\\core\\league-recorder-core.exe").c_str()) != 0) {
+	if (_wcsicmp(image.c_str(), (install_dir + L"\\core\\eclipse-recorder-core.exe").c_str()) != 0) {
 		why = "pid " + std::to_string(pid) + " is " + (image.empty() ? std::string("a program that can't be read") : utf8(image)) + ", not Eclipse Recorder's core";
 		return false;
 	}
 	DWORD parent = parent_of(pid);
 	std::wstring parent_image = parent ? image_of(parent, &parent_started) : L"";
 	// (A parent that started after its child is another program that got the old one's number)
-	if (_wcsicmp(parent_image.c_str(), (install_dir + L"\\League Recorder.exe").c_str()) != 0 || parent_started > started) {
+	if (_wcsicmp(parent_image.c_str(), (install_dir + L"\\Eclipse Recorder.exe").c_str()) != 0 || parent_started > started) {
 		why = "Eclipse Recorder's core (pid " + std::to_string(pid) + "), but not started by Eclipse Recorder's window (its parent: " +
 		      (parent_image.empty() ? std::string("gone or unreadable") : utf8(parent_image)) + ")";
 		return false;
@@ -1373,7 +1373,7 @@ static std::string utf8(const std::wstring &w);
 //
 // More for the log (owner, 2026-10-25: "a log having too much information is almost always beneficial").
 // A tester's Game Capture said "could not open process" all game long, which doesn't say why: Windows'
-// reason and both programs' rights do. League running as administrator, with League Recorder not,
+// reason and both programs' rights do. League running as administrator, with Eclipse Recorder not,
 // looks like "access denied" with League's rights unreadable.
 
 /** "elevated, integrity high (administrator)" for a process handle with at least limited query rights */
@@ -1812,7 +1812,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 	MSG msg;
 	PeekMessageW(&msg, nullptr, WM_USER, WM_USER, PM_NOREMOVE); // create this thread's message queue
 
-	std::wstring pipe_name = L"league-recorder-obs";
+	std::wstring pipe_name = L"eclipse-recorder-obs";
 	std::wstring config;
 	std::wstring log_path;
 	int argc = 0;
@@ -1831,7 +1831,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, PWSTR, int)
 	if (config.empty()) {
 		wchar_t temp[MAX_PATH];
 		GetTempPathW(MAX_PATH, temp);
-		config = std::wstring(temp) + L"league-recorder-obs";
+		config = std::wstring(temp) + L"eclipse-recorder-obs";
 	}
 	CreateDirectoryW(config.c_str(), nullptr);
 	// Shared, so the log can be read while the recorder runs. The day file the app passes is added to

@@ -1,17 +1,17 @@
-# League Recorder: recorder, media tool and capture plugin (GPL)
+# Eclipse Recorder: recorder, media tool and capture plugin (GPL)
 
-[League Recorder](https://reallifemoon.lol) by RealLifeMoon records League of Legends games. Three parts
+[Eclipse Recorder](https://recorder.reallifemoon.lol) records League of Legends games. Three parts
 inside it are built on GPL-licensed code, and their source is here, under the GPL-2.0 licence:
 
-- **`native/recorder`** builds `league-recorder-obs.exe`, the recorder. It uses OBS Studio's core library
+- **`native/recorder`** builds `eclipse-recorder-obs.exe`, the recorder. It uses OBS Studio's core library
   (libobs) and plugins to capture the game and audio and encode the video. It has none of OBS's own
   interface; the app drives it over a local named pipe (the protocol is described at the top of
   `recorder.cpp`).
-- **`native/media`** builds `league-recorder-media.exe`, which reads and writes the recordings' audio
+- **`native/media`** builds `eclipse-recorder-media.exe`, which reads and writes the recordings' audio
   tracks and frames with the FFmpeg libraries that OBS ships.
 - **`native/win-capture`** is a patch to OBS Studio 30.1.2's capture plugin (`win-capture.dll`), which
   `scripts/build-native.mjs` builds from OBS's source in place of the bundled one. `win-capture.patch`
-  changes three files, each marked "League Recorder:":
+  changes three files, each marked "Eclipse Recorder:":
   - `deps/ipc-util/ipc-util/pipe-windows.c`: when the thread that reads the game hook's messages is told
     to stop, it cancels its pending read and waits for it, instead of leaving. A message arriving then was
     copied onto the thread's old stack and could crash the recorder.
@@ -24,12 +24,12 @@ inside it are built on GPL-licensed code, and their source is here, under the GP
   The plugin has jansson 2.14 built in (MIT licence), as OBS's own build does; `native/win-capture/jansson`
   holds the two config headers jansson's CMake build would write.
 
-The rest of League Recorder is a separate program that talks to these over that pipe and from the
+The rest of Eclipse Recorder is a separate program that talks to these over that pipe and from the
 command line; it isn't part of this repository.
 
 ## The OBS and FFmpeg parts
 
-League Recorder bundles **OBS Studio 30.1.2, unchanged except `win-capture.dll`** (above): the official
+Eclipse Recorder bundles **OBS Studio 30.1.2, unchanged except `win-capture.dll`** (above): the official
 Windows release's libobs, its Direct3D 11 renderer, the FFmpeg libraries and MP4 writer, and the game
 capture hook and helpers, audio capture and encoder plugins (NVENC/AMF, Quick Sync, x264). Their source is
 OBS Studio's own: [obsproject/obs-studio at 30.1.2](https://github.com/obsproject/obs-studio/tree/30.1.2),
@@ -50,5 +50,5 @@ The plugin is built with OBS's own compiler settings and `/Brepro`, so building 
 
 ## Licence
 
-GPL-2.0 (see `LICENSE`), like OBS Studio. If you received League Recorder and want this source in
+GPL-2.0 (see `LICENSE`), like OBS Studio. If you received Eclipse Recorder (League Recorder before version 0.7.0) and want this source in
 another form, open an issue here.

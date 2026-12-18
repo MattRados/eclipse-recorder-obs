@@ -6,7 +6,7 @@ index cdecf9c..8d59695 100644
  		DWORD wait = WaitForMultipleObjects(_countof(handles), handles,
  						    FALSE, INFINITE);
  		if (wait != WAIT_OBJECT_0) {
-+			/* League Recorder: told to stop with the read still
++			/* Eclipse Recorder: told to stop with the read still
 +			 * pending. Windows would still copy a message that
 +			 * arrives into buf after this thread has left it (and
 +			 * reused that stack for its exit), so cancel the read
@@ -25,7 +25,7 @@ index 0c27047..fd55f1b 100644
  			     GetLastError());
  			return false;
  		}
-+		/* League Recorder: the hook only reads this event, never
++		/* Eclipse Recorder: the hook only reads this event, never
 +		 * sets it, so a signal here can be our own from the last
 +		 * stop_capture, left when the game wasn't drawing (the hook
 +		 * only looks while it captures). Taken as the hook stopping,
@@ -43,7 +43,7 @@ index d379a14..ce29724 100644
  #include <util/windows/win-version.h>
  #include <util/platform.h>
  
-+/* League Recorder: the compatibility list is only used for warnings in OBS's own settings screen,
++/* Eclipse Recorder: the compatibility list is only used for warnings in OBS's own settings screen,
 + * so it's not downloaded from obsproject.com unless ENABLE_COMPAT_UPDATES is defined. */
 +#ifdef ENABLE_COMPAT_UPDATES
  #include <file-updater/file-updater.h>

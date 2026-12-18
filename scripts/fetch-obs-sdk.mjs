@@ -1,4 +1,4 @@
-// Fetches the parts of OBS's source release that League Recorder builds against, for the same OBS version
+// Fetches the parts of OBS's source release that Eclipse Recorder builds against, for the same OBS version
 // the app bundles, into out/obs-sdk (same folder layout as OBS's source):
 //   libobs                 the core library's headers, for native/recorder
 //   plugins/win-capture,   the capture plugin's source and what it needs, for scripts/build-native.mjs to

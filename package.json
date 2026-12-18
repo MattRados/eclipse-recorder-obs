@@ -1,7 +1,7 @@
 {
-  "name": "league-recorder-obs",
+  "name": "eclipse-recorder-obs",
   "private": true,
-  "description": "League Recorder's recorder, media tool and capture plugin, built on OBS Studio's libobs and FFmpeg (GPL-2.0)",
+  "description": "Eclipse Recorder's recorder, media tool and capture plugin, built on OBS Studio's libobs and FFmpeg (GPL-2.0)",
   "license": "GPL-2.0-only",
   "type": "module",
   "scripts": {

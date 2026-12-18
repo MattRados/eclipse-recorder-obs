@@ -1,6 +1,6 @@
 // Downloads OBS Studio (portable zip from the official GitHub release), verifies it, and copies the
-// parts of OBS's core League Recorder's own recorder (native/recorder, built into
-// bin/64bit/league-recorder-obs.exe by scripts/build-native.mjs) needs into resources/obs:
+// parts of OBS's core Eclipse Recorder's own recorder (native/recorder, built into
+// bin/64bit/eclipse-recorder-obs.exe by scripts/build-native.mjs) needs into resources/obs:
 // libobs and its Direct3D 11 renderer, the ffmpeg libraries and MP4 writer, and five plugins
 // (game capture, audio capture, the NVENC/AMF, Quick Sync and x264 encoders). OBS's own program and
 // interface (Qt), browser source, streaming, scripting and other plugins are left out.

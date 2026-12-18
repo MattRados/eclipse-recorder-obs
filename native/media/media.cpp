@@ -1,24 +1,24 @@
-// League Recorder's media tool: audio jobs on recordings, with the FFmpeg libraries OBS bundles (it
+// Eclipse Recorder's media tool: audio jobs on recordings, with the FFmpeg libraries OBS bundles (it
 // lives next to them in OBS's bin\64bit folder). The core runs it once per job.
 //
-//   league-recorder-media.exe tracks <in.mp4> <out folder> <name prefix>
+//   eclipse-recorder-media.exe tracks <in.mp4> <out folder> <name prefix>
 //       Copies each audio track into its own file, <prefix>-<n>.m4a (n counts the audio tracks from
 //       0), without re-encoding: the app plays them separately so tracks can be switched on and off.
 //       Prints "track <n> <offset>" for each: seconds from the start of the video to the track's
 //       first sample (the files themselves start at 0).
-//   league-recorder-media.exe export <in.mp4> <out.mp4> <n,n,...>
+//   eclipse-recorder-media.exe export <in.mp4> <out.mp4> <n,n,...>
 //       Copies the video as it is and mixes the listed audio tracks into one AAC track (a single
 //       listed track is copied as it is): a file with only the sounds you want, for uploading or editing.
-//   league-recorder-media.exe thumbnail <in.mp4> <out.jpg> <seconds> <width>
+//   eclipse-recorder-media.exe thumbnail <in.mp4> <out.jpg> <seconds> <width>
 //       The frame at <seconds> as a JPEG <width> pixels wide: for videos Windows can't decode (e.g. AV1
 //       without Microsoft's AV1 Video Extension), so recordings still get thumbnails.
-//   league-recorder-media.exe encode <in.mp4> <out.mp4> [from=<s>] [to=<s>] [height=<px>] [fps=<n>] kbps=<video kbps>
+//   eclipse-recorder-media.exe encode <in.mp4> <out.mp4> [from=<s>] [to=<s>] [height=<px>] [fps=<n>] kbps=<video kbps>
 //                             [akbps=<audio kbps>] [tracks=<n,n,...>] [separate=1] [fragmented=1]
 //       Part of the video encoded again as H.264 (the graphics card's encoder where there is one, prints "encoder <name>")
 //       and AAC: smaller (height, fps, bitrate) and/or cut to the exact frame. The listed audio tracks are mixed into
 //       one, or with separate=1 each kept as its own. fragmented=1 writes it the way the recordings are (a fragment at
 //       each keyframe), else with its index in front.
-//   league-recorder-media.exe pixels <in.mp4> <out.rgb> <x,y,w,h[;x,y,w,h...]> <seconds,seconds,...> [keyframes]
+//   eclipse-recorder-media.exe pixels <in.mp4> <out.rgb> <x,y,w,h[;x,y,w,h...]> <seconds,seconds,...> [keyframes]
 //       One or more areas of the frame at each time, as raw RGB one after another (each area's times, then the
 //       next area's): for reading the game's HUD (which abilities were ready) after a game. With keyframes, each
 //       time is read at the keyframe at or before it, decoded on its own (prints "keyframe <n> <seconds>"). Decoded on the graphics card where it can be (prints
